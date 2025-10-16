@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top left, #001f3f, #003366, #001b33);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game-container {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 20px;
+  width: 380px;
+  height: 480px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+h1 {
+  color: #002244;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.controls {
+  margin-top: 10px;
+}
+
+label {
+  font-weight: 600;
+  color: #333;
+}
+
+select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-left: 5px;
+  outline: none;
+  font-weight: 500;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 8px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  background: #f0f4ff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: bold;
+  color: #002b80;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+.cell:hover {
+  background: #cce0ff;
+}
+
+
+
+button {
+  background-color: #002b80;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background-color: #0044cc;
+}
+/* Make the status text clearly visible on dark backgrounds */
+#status {
+  color: #ffffff;                        /* white text */
+  background: rgba(0, 0, 0, 0.45);       /* subtle dark rounded background for contrast */
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  display: inline-block;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6); /* small shadow for extra legibility */
+  margin: 10px 0;
+}
+
+/* Optional state-specific classes (add these from JS when game ends) */
+#status.win {          /* when player wins */
+  color: #ffffff; 
+  background: rgba(0, 128, 0, 0.85);   /* dark green background */
+}
+
+#status.lose {         /* when player loses / computer wins */
+  color: #ffffff;
+  background: rgba(192, 0, 0, 0.85);   /* dark red background */
+}
+
+#status.draw {         /* draw */
+  color: #ffffff;
+  background: rgba(80, 80, 80, 0.85);  /* neutral gray */
+}
